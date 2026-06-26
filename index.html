@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pradhiksha M — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F4EF;
+    --panel:#FFFFFF;
+    --ink:#16221C;
+    --ink-soft:#4A554E;
+    --accent:#3F6F52;      /* ledger green */
+    --accent-deep:#27432F;
+    --gold:#B98B3E;        /* stamp gold */
+    --line:#D9D6C9;
+    --radius:2px;
+    --maxw:920px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:var(--accent-deep); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em;}
+
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  /* ---------- HEADER / HERO ---------- */
+  header.hero{
+    border-bottom:1px solid var(--line);
+    padding:72px 0 48px;
+    position:relative;
+  }
+
+  .ledger-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent-deep);
+    border:1px solid var(--accent);
+    padding:5px 12px;
+    border-radius:999px;
+    margin-bottom:28px;
+  }
+  .ledger-tag::before{content:"●"; color:var(--gold); font-size:10px;}
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 160px;
+    gap:36px;
+    align-items:start;
+  }
+
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.4rem);
+    line-height:1.05;
+    margin-bottom:14px;
+  }
+
+  .hero .role{
+    font-size:1.05rem;
+    color:var(--accent-deep);
+    font-weight:600;
+    margin-bottom:18px;
+  }
+
+  .hero p.summary{
+    max-width:560px;
+    color:var(--ink-soft);
+    font-size:1rem;
+  }
+
+  .avatar{
+    width:140px; height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--panel);
+    box-shadow:0 0 0 1px var(--line), 0 8px 24px -10px rgba(0,0,0,0.25);
+  }
+
+  .contact-row{
+    margin-top:28px;
+    display:flex; flex-wrap:wrap; gap:18px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .contact-row a{color:var(--ink);}
+  .contact-row span{color:var(--line);}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{
+    padding:44px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:26px;
+  }
+
+  .section-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--gold);
+    border:1px solid var(--line);
+    padding:3px 8px;
+  }
+
+  .section-head h2{
+    font-size:1.45rem;
+    color:var(--ink);
+  }
+
+  /* ---------- ENTRY (ledger row pattern) ---------- */
+  .entry{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:22px;
+    padding:18px 0;
+    border-top:1px dashed var(--line);
+  }
+  .entry:first-of-type{border-top:none; padding-top:0;}
+
+  .entry-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    padding-top:3px;
+  }
+
+  .entry-title{
+    font-weight:600;
+    font-size:1.02rem;
+    margin-bottom:4px;
+  }
+  .entry-sub{
+    color:var(--accent-deep);
+    font-size:0.9rem;
+    font-weight:500;
+    margin-bottom:8px;
+  }
+  .entry-body{
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    max-width:620px;
+  }
+
+  .stack{
+    margin-top:12px;
+    display:flex; flex-wrap:wrap; gap:6px;
+  }
+  .stack span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--accent-deep);
+    background:rgba(63,111,82,0.08);
+    border:1px solid rgba(63,111,82,0.25);
+    padding:3px 8px;
+    border-radius:3px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:24px;
+  }
+  .skill-block h3{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.07em;
+    color:var(--gold);
+    margin-bottom:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:500;
+  }
+  .skill-block p{
+    color:var(--ink);
+    font-size:0.98rem;
+  }
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .achieve{
+    border-top:1px dashed var(--line);
+    padding:16px 0;
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:22px;
+  }
+  .achieve:first-of-type{border-top:none; padding-top:0;}
+  .achieve-org{font-weight:600; font-size:0.98rem; margin-bottom:3px;}
+  .achieve-desc{color:var(--ink-soft); font-size:0.93rem;}
+  .achieve-date{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft); padding-top:3px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:40px 0 60px;
+    text-align:center;
+  }
+  footer .stamp{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    padding:8px 18px;
+    border-radius:999px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  footer p{color:var(--ink-soft); font-size:0.9rem;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:640px){
+    .hero-grid{grid-template-columns:1fr; }
+    .avatar{order:-1; width:96px; height:96px;}
+    .entry, .achieve{grid-template-columns:1fr; gap:6px;}
+    header.hero{padding:48px 0 36px;}
+    .wrap{padding:0 20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="ledger-tag">Open to opportunities</span>
+    <div class="hero-grid">
+      <div>
+        <h1>Pradhiksha M</h1>
+        <div class="role">CSBS Student &amp; Web Developer — Systems thinking, applied.</div>
+        <p class="summary">
+          I build at the intersection of software and business logic — from ML-driven credit
+          models to blockchain-backed sustainability systems. Final-year B.Tech Computer Science
+          &amp; Business Systems student at Dr NGP Institute of Technology, 8.69 CGPA.
+        </p>
+        <div class="contact-row">
+          <a href="mailto:pradhikshamuthukumaran@gmail.com">pradhikshamuthukumaran@gmail.com</a>
+          <span>/</span>
+          <a href="tel:+919789781434">+91 97897 81434</a>
+          <span>/</span>
+          <span>Coimbatore, IN</span>
+          <span>/</span>
+          <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <span>/</span>
+          <a href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <img class="avatar" src="profile.jpg" alt="Portrait of Pradhiksha M">
+    </div>
+  </div>
+</header>
+
+<section id="internship">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Internship</h2>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date mono">JUN 2025</div>
+      <div>
+        <div class="entry-title">Titan Company Limited, Bangalore</div>
+        <div class="entry-sub">Web Developer Intern</div>
+        <div class="entry-body">
+          Built a Django-based web application for Titan Watches — a landing page with responsive
+          interfaces and backend features that improved product browsing and overall user experience.
+        </div>
+        <div class="stack">
+          <span>Django</span><span>Python</span><span>HTML</span><span>CSS</span><span>JS</span><span>React</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date mono">2025–26</div>
+      <div>
+        <div class="entry-title">Carbon Credit Verification System</div>
+        <div class="entry-body">
+          AI-based system estimating carbon sequestration from mangrove trees and converting it
+          into verifiable carbon credits. YOLO handles tree detection, ResNet classifies imagery,
+          and a blockchain layer keeps credit records secure and transparent — backed by a Flask
+          processing pipeline.
+        </div>
+        <div class="stack">
+          <span>Python</span><span>Flask</span><span>YOLO</span><span>ResNet</span><span>Blockchain</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date mono">2025–26</div>
+      <div>
+        <div class="entry-title">ML-Based Credit Analysis System</div>
+        <div class="entry-body">
+          A loan-assessment model evaluating repayment capability by analyzing spending behavior
+          patterns beyond traditional metrics — trained on real-world financial datasets to generate
+          data-driven credit risk insights.
+        </div>
+        <div class="stack">
+          <span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Matplotlib</span><span>Seaborn</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date mono">2024–25</div>
+      <div>
+        <div class="entry-title">Financial Portfolio Management System</div>
+        <div class="entry-body">
+          A web app for tracking personal financial assets and investments — pulling portfolio data
+          from trading platforms, analyzing performance, and surfacing interactive visualizations and
+          personalized insights for better investment decisions.
+        </div>
+        <div class="stack">
+          <span>Python</span><span>Streamlit</span><span>Supabase</span><span>NumPy</span><span>Pandas</span><span>Plotly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Education</h2>
+    </div>
+    <div class="entry">
+      <div class="entry-date mono">2023–27</div>
+      <div>
+        <div class="entry-title">Dr NGP Institute of Technology</div>
+        <div class="entry-sub">B.Tech Computer Science &amp; Business Systems</div>
+        <div class="entry-body">Currently pursuing final year — CGPA 8.69.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h3>Front-End</h3>
+        <p>HTML, CSS, JavaScript, React</p>
+      </div>
+      <div class="skill-block">
+        <h3>Back-End</h3>
+        <p>Python, Java</p>
+      </div>
+      <div class="skill-block">
+        <h3>Database</h3>
+        <p>MySQL</p>
+      </div>
+      <div class="skill-block">
+        <h3>Languages</h3>
+        <p>Tamil, English</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Achievements</h2>
+    </div>
+
+    <div class="achieve">
+      <div class="achieve-date mono">DEC 2025</div>
+      <div>
+        <div class="achieve-org">Dr NGP Institute of Technology, Coimbatore</div>
+        <div class="achieve-desc">Won second place at the Inter-College 24-hour Hackathon for the Carbon Credit Verification System using blockchain.</div>
+      </div>
+    </div>
+
+    <div class="achieve">
+      <div class="achieve-date mono">JAN 2026</div>
+      <div>
+        <div class="achieve-org">Panimalar Engineering College, Chennai</div>
+        <div class="achieve-desc">Participated in a 24-hour hackathon on Data Analytics, gaining hands-on experience with real-world datasets.</div>
+      </div>
+    </div>
+
+    <div class="achieve">
+      <div class="achieve-date mono">APR 2024</div>
+      <div>
+        <div class="achieve-org">Bannari Amman Institute of Technology, Erode</div>
+        <div class="achieve-desc">Presented a paper at an international conference on AI-driven security mechanisms for real-time systems.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="stamp">Verified ✓ Pradhiksha M</div>
+    <p>Coimbatore, Tamil Nadu &nbsp;·&nbsp; pradhikshamuthukumaran@gmail.com &nbsp;·&nbsp; +91 97897 81434</p>
+  </div>
+</footer>
+
+</body>
+</html>
